@@ -2,7 +2,7 @@
 
 **PROVED · unrefereed · AI-assisted · 28 November 2026**
 
-How many permutations forming a single cycle avoid 3412 when written as a list of images and avoid 213 when written in cycle order starting at 1? Archer, Borsh, Bridges, Graves and Jeske conjectured that the answer is given by a particular algebraic generating function. The proof here determines the count at every size. [Complete proof](PROOF.md)
+How many permutations forming a single cycle avoid 3412 when written as a list of images and avoid 213 when written in cycle order starting at 1? Archer, Borsh, Bridges, Graves and Jeske conjectured that the answer is given by a particular algebraic generating function. The proof here determines the count at every size. [Read the three-page proof](proof.pdf) · [LaTeX source](proof.tex) · [Markdown proof](PROOF.md) · [Lean formalization](lean/README.md)
 
 ## Statement and indexing
 
@@ -27,7 +27,9 @@ $$
 S=x+2xS+x(1-x)S^2.
 $$
 
-The equation determines every coefficient and gives the conjectured radical. The scope is the particular pair of restrictions and the cycle convention stated above. The proof is a mathematical argument in ordinary prose. Peer review, formal proof-assistant certification and priority are outside the claims of this report.
+The equation determines every coefficient and gives the conjectured radical. The scope is the particular pair of restrictions and the cycle convention stated above. Lean 4.36.0 also checks the full identity from the cycle-word definitions. This work is unrefereed and makes no claim of priority. [Formal statement and build instructions](lean/README.md)
+
+The compiled note introduces cycle notation and works through both the split and the insertion. To rebuild the PDF from this directory, run `tectonic proof.tex`. [LaTeX source](proof.tex)
 
 ## Exact verification
 
@@ -40,6 +42,8 @@ The equation determines every coefficient and gives the conjectured radical. The
 | Generate all 213-avoiding cycle words, test the count and check the decomposition on individual words | All sizes through 13, including 208,012 candidate words at size 13 |
 | Test maximum insertion on accepted and rejected parent cycles | Every 213-avoiding parent of sizes 2 through 13 |
 | Compare the structural recurrence against a separate coefficient expansion of the printed square root | All sizes $2\le n\le200$ |
+
+**COMPUTER-CHECKED.** The Lean project builds using the pinned mathlib release. A separate export of the main theorem and its dependencies was accepted by the Lean kernel. [Lean theorem and reproduction instructions](lean/README.md)
 
 The counts from direct generation at sizes 1 through 13 are
 
@@ -62,4 +66,4 @@ The following searches were run on 28 November 2026. They located the original c
 | Erdős Problems and Formal Conjectures | Direct site indexing of Erdős Problems was limited by robots rules. Its public problem metadata had no occurrence of A087626, 2312.05145 or Borsh. GitHub code searches in Formal Conjectures returned no match for either A087626 or 2312.05145. [Erdős problem database](https://github.com/teorth/erdosproblems) · [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) |
 | Broader searches | Searched the title, the authors, A087626, both pattern orders 3412/213 and 3412/312, and terms including “cycle form”, “one-line”, “generating function”, “conjecture” and “proved”. Searches included arXiv, Zenodo, MathDB and aiXiv. |
 
-The original target record and counterexample-search program are preserved in the new folder. [Target record](drafts/TARGET.md) · [Initial enumeration](drafts/explore.py)
+The initial target record and counterexample search are preserved under `drafts/`. [Target record](drafts/TARGET.md) · [Initial enumeration](drafts/explore.py)

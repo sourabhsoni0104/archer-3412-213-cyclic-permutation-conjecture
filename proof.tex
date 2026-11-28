@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,hmargin=1.0in,top=0.78in,bottom=0.79in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\V}{\mathcal V}
+\newcommand{\word}{\operatorname{word}}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{1em}
+\title{\vspace{-1.1em}Counting cycles that avoid 3412 in one-line form\\and 213 in cycle form}
+\author{Unrefereed, AI-assisted mathematical note}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Archer, Borsh, Bridges, Graves and Jeske conjectured an algebraic generating
+function for single cycles subject to two pattern restrictions. We obtain the
+formula by splitting a cycle at the image of 1. The split preserves avoidance
+of 3412. Inserting a largest letter requires one additional piece of
+information: whether an increasing pair occurs before the minimum of one
+component. We characterize exactly which components have such a pair.
+\end{abstract}
+
+\section{The question}
+A permutation $\pi$ of $[n]=\{1,\ldots,n\}$ has \emph{one-line word}
+$\pi(1)\pi(2)\cdots\pi(n)$. If $\pi$ consists of a single cycle, its
+\emph{standard cycle word} lists $1,\pi(1),\pi^2(1),\ldots,\pi^{n-1}(1)$.
+For example, $(1,3,4,2)$ has one-line word $3142$: the successors of
+$1,2,3,4$ are $3,1,4,2$, respectively.
+
+A word \emph{contains} a pattern if some subsequence has the indicated
+relative order. The letters need not be adjacent. In particular, 213 is a
+triple $a,b,c$ with $b<a<c$, and 3412 is a quadruple $a,b,c,d$ with
+$c<d<a<b$. Thus 3412 consists of two rising pairs, the second lying entirely
+below the first. A word \emph{avoids} a pattern if it has no such subsequence.
+
+Let $\A_n$ be the single cycles on $[n]$ whose one-line word avoids 3412 and
+whose standard cycle word avoids 213. Write $a_n=\size{\A_n}$. The first
+unnumbered conjecture of \cite[\S7]{source} gives a generating function for
+these numbers. We specify the exponent since the printed formula starts at
+degree one, while the sequence it references has offset zero.
+
+\begin{theorem}\label{thm:main}
+We have $a_1=1$ and
+\[
+ S(x):=\sum_{n\ge 2} a_n x^{n-1}
+      = \frac{2x}{1-2x+\sqrt{1-4x+4x^3}},
+\]
+where the square root has constant term 1. Equivalently, $a_n$ is term
+$n-2$ of OEIS A087626 for every $n\ge2$ \cite{oeis}.
+\end{theorem}
+
+At sizes $1,2,3,4,5,6$ the counts are $1,1,2,5,13,36$. At size 3, for
+example, both $(1,2,3)$ and $(1,3,2)$ qualify. They contribute $2x^2$ to $S$.
+
+\section{Splitting at the image of 1}
+Fix $n\ge2$ and put $j=\pi(1)$. Since $\pi$ is a single cycle, $2\le j\le n$.
+In a 213-avoiding cycle word, every entry above $j$ must come before every
+remaining entry below $j$. Otherwise $j$, followed by a lower and then a
+higher entry, would be a 213. Consequently, the cycle and its two components
+can be written
+\[
+ (1,j,H,L),\qquad \lambda=(1,j,L),\qquad \upsilon=(j,H).
+\]
+Here $H$ lists $j+1,\ldots,n$ in some order and $L$ lists $2,\ldots,j-1$
+in some order. Either list may be empty. The upper cycle $\upsilon$ lives on
+$[j,n]$ and can be relabelled increasingly to start at 1.
+
+Conversely, joining the two components restores the original word uniquely.
+Indeed, it avoids 213 whenever $H$ and $L$ do. The initial 1 cannot
+participate. A triple starting at $j$ would need a low entry followed by a
+high one. A triple starting in $H$ and ending in $L$ cannot end with its
+largest entry. This split was also used for decreasing one-line patterns in
+\cite[Lemmas 2.2 and 2.5]{followup}. We next check the condition for 3412.
+
+Let $t$ be the first entry of $L$, taking $t=1$ if $L$ is empty. Read the
+successors of $2,\ldots,j-1$ in the lower cycle and call this word $D$.
+The lower one-line word is $jDt$. In the upper one-line word, read in domain
+order $j,\ldots,n$, replace the return value $j$ by $t$ and call the result
+$E$. Every other entry of $E$ exceeds $j$, so its relative order is
+unchanged. Reading the successors in the joined cycle now gives $jDE$.
+The only redirected upper edge is the return to the pivot, which goes to $t$.
+
+For example, $(1,4,6,5,2,3)$ splits into $(1,4,2,3)$ and $(4,6,5)$.
+Their one-line words are $4312$ and $645$, the latter read on domains
+$4,5,6$. Here $t=2$, so $E=625$. The joined one-line word is $431625$.
+
+\begin{lemma}\label{lem:split}
+The word $jDE$ avoids 3412 if and only if both $jDt$ and $E$ avoid 3412.
+\end{lemma}
+\begin{proof}
+Both component words are subsequences of $jDE$. For the converse, locate
+the first rising pair of a 3412 occurrence. If both entries belong to $E$,
+the whole occurrence belongs to $E$. If both belong to $jD$, the two later
+entries must be below the bottom of the first pair, hence at most $j$.
+The only entry of $E$ available to them is $t$, so the occurrence also
+appears in $jDt$. Finally, if the first pair straddles the cut, its bottom
+is at most $j$ and its second entry is in $E$. At most one smaller entry
+remains, whereas two are required.
+\end{proof}
+
+Write $\B_j=\{\lambda\in\A_j:\lambda(1)=j\}$ for $j\ge2$. Lemma
+\ref{lem:split} and the reversible split give
+\begin{equation}\label{eq:split}
+ \{\pi\in\A_n:\pi(1)=j\}\ \longleftrightarrow\
+       \B_j\times\A_{n-j+1}.
+\end{equation}
+In particular, the upper component has size one when $j=n$.
+
+\section{When a new maximum creates a forbidden pattern}
+Say that a cycle has property $P$ if the entries \emph{strictly before the
+minimum} of its one-line word decrease. An empty prefix or a prefix of one
+entry has $P$. Let $\V_n$ consist of the members of $\A_n$ with $P$.
+
+Start with a 213-avoiding cycle $(1,j,H,L)$ of size $m\ge2$, and insert
+$N=m+1$ immediately after 1. The new largest letter could occur in a 213
+only as its final entry, and only one letter precedes it. Deleting $N$
+reverses the insertion. Among the old domain points only 1 changes its
+image, and $N$ maps to $j$. Hence the new one-line word is
+\begin{equation}\label{eq:insert}
+                   NDEj.
+\end{equation}
+
+\begin{lemma}\label{lem:insert}
+For $m\ge2$, insertion gives a bijection
+\[
+  \bigsqcup_{j=2}^{m}\B_j\times\V_{m-j+1}\ \longleftrightarrow\ \B_{m+1}.
+\]
+\end{lemma}
+\begin{proof}
+The leading maximum $N$ cannot occur in a 3412. Within $DE$ the proof of
+Lemma \ref{lem:split}, with left block $D$, shows that avoidance is equivalent
+to avoidance in $Dt$ and $E$. Placing the maximum $j$ at the front of $Dt$
+does not affect this test, so these are exactly the two original component tests.
+
+It remains to consider an occurrence using the final $j$. It would have to be
+$a,b,c,j$ with $c<j<a<b$. Both $a,b$ must belong to $E$, and the only
+following entry below $j$ available for $c$ is $t$. Conversely, an increasing
+pair before $t$ in $E$ consists of two entries above $j$ and completes a
+3412 with $t,j$. Thus the extra condition is precisely $P$ for the upper
+cycle. Deleting $N$ and applying the split recovers both factors uniquely.
+\end{proof}
+
+For instance, insertion into $(1,2,3,4)$ gives the one-line word
+$5,3,4,1,2$. The pair $3,4$ before 1 completes the new occurrence with $1,2$.
+
+\begin{lemma}\label{lem:prefix}
+Every member of $\B_n$ has $P$. For $n\ge3$, a member of $\A_n$ has $P$
+if and only if $\pi(1)\ne2$.
+\end{lemma}
+\begin{proof}
+For the first assertion use strong induction. At size 2 the word is $21$.
+At size $N\ge3$ use \eqref{eq:insert}. By Lemma \ref{lem:insert} its
+lower component belongs to $\B_j$ with $j<N$, and its upper component has
+$P$. If $j=2$, then $D$ is empty and $t=1$. The prefix of $E$ before 1
+decreases, and prepending the maximum $N$ preserves that order.
+If $j\ge3$, the low block $L$ is nonempty. Its last letter maps to 1, so
+1 occurs in $D$. In the lower word $jDt$ the prefix before 1 decreases
+by induction. In $NDEj$ this prefix only replaces its initial $j$ by the
+larger $N$. This proves the first assertion.
+
+For the second assertion, use $jDE$ in \eqref{eq:split}. When $j\ge3$,
+its prefix before 1 is identical to that of the lower cycle, which has $P$.
+When $j=2$ and $n\ge3$, the high block is nonempty, and the first two images
+are $2$ and an entry greater than 2. Both precede 1. This gives the required
+failure of $P$.
+\end{proof}
+
+\section{Counting all sizes}
+Give a cycle of size $n$ the weight $x^{n-1}$ and use $A,B,V$ for the
+generating series of $\A,\B,\V$. The singleton contributes 1 to $A,V$;
+$B$ starts with the size-two cycle of weight $x$. By \eqref{eq:split}
+the weights of the two components multiply to that of the original. In
+Lemma \ref{lem:insert} the new maximum contributes an extra factor $x$.
+The cycles with $\pi(1)=2$ have series $xA$ by \eqref{eq:split}; among
+them the size-two cycle retains $P$. Lemma \ref{lem:prefix} therefore gives
+\[
+       A=1+BA,\qquad B=x+xBV,\qquad V=A-xA+x .
+\]
+Set $S=A-1$. Multiply the middle identity by $A$ and use $BA=S$ to obtain
+\[
+ S=x(1+S)+xS\bigl(1+(1-x)S\bigr)
+  =x+2xS+x(1-x)S^2.
+\]
+The factor $x$ on the right determines each coefficient from earlier ones.
+The discriminant is $(1-2x)^2-4x^2(1-x)=1-4x+4x^3$. The solution with
+constant term zero, after rationalizing, is the expression in Theorem
+\ref{thm:main}. Its denominator has constant term 2 and hence is invertible
+over the rational formal power series. Including the singleton and using
+the conventional weight $x^n$ gives the series $x(1+S)$. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{source} K. Archer, E. Borsh, J. Bridges, C. Graves, and M. Jeske,
+\emph{Cyclic permutations avoiding patterns in both one-line and cycle forms},
+Australas. J. Combin. \textbf{94} (2026), 50--92.
+\href{https://arxiv.org/abs/2312.05145v2}{arXiv:2312.05145v2}.
+\bibitem{followup} K. Archer, E. Borsh, J. Bridges, C. Graves, and M. Jeske,
+\emph{Pattern-restricted one-cycle permutations with a pattern-restricted cycle form},
+Enumer. Combin. Appl. \textbf{5} (2025), S2R3.
+\href{https://arxiv.org/abs/2408.15000}{arXiv:2408.15000}.
+\bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of
+Integer Sequences}, \href{https://oeis.org/A087626}{A087626}.
+\end{thebibliography}
+\end{document}
